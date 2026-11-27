@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101D32">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TASKFORCE">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>TASKFORCE</title>
+<style>
+/* Layout: navy masthead over a single-column phone-first task register. Steel blue accents, status and priority carried by colour + label. */
+:root {
+  --bg: #F3F5F8;
+  --surface: #FFFFFF;
+  --surface2: #E6EBF2;
+  --fg: #182334;
+  --muted: #667286;
+  --border: #DCE2EA;
+  --navy: #101D32;
+  --steel: #91A7C2;
+  --primary: #101D32;
+  --on-primary: #FFFFFF;
+  --blue: #3F6FB0;
+  --green: #27845D;
+  --orange: #B8721E;
+  --red: #C14646;
+  --grey: #7A8596;
+  --scrim: rgba(8, 14, 25, 0.55);
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151C;
+    --surface: #1A212C;
+    --surface2: #242D3A;
+    --fg: #E6EBF2;
+    --muted: #9AA6B6;
+    --border: #2B3544;
+    --navy: #0B1424;
+    --steel: #8FA6C4;
+    --primary: #4F83C6;
+    --on-primary: #FFFFFF;
+    --blue: #6E9EDC;
+    --green: #3FAE7F;
+    --orange: #E0A04F;
+    --red: #E27676;
+    --grey: #97A2B2;
+    --scrim: rgba(0, 0, 0, 0.62);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151C;
+  --surface: #1A212C;
+  --surface2: #242D3A;
+  --fg: #E6EBF2;
+  --muted: #9AA6B6;
+  --border: #2B3544;
+  --navy: #0B1424;
+  --steel: #8FA6C4;
+  --primary: #4F83C6;
+  --on-primary: #FFFFFF;
+  --blue: #6E9EDC;
+  --green: #3FAE7F;
+  --orange: #E0A04F;
+  --red: #E27676;
+  --grey: #97A2B2;
+  --scrim: rgba(0, 0, 0, 0.62);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.45;
+}
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Masthead */
+.top {
+  background: var(--navy);
+  color: #fff;
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 14px);
+  padding-bottom: 16px;
+}
+.top .wrap { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 25px;
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+  margin: 0;
+}
+.tagline {
+  margin: 6px 0 0;
+  color: var(--steel);
+  font-size: 9.5px;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+.top-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+.pill {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: transparent;
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  min-height: 32px;
+}
+.sync { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--steel); background: none; border: 0; padding: 4px 0; min-height: 28px; }
+.sync i { width: 8px; height: 8px; border-radius: 50%; background: var(--steel); display: inline-block; }
+.sync[data-state="synced"] i { background: #3FAE7F; }
+.sync[data-state="error"] i { background: #E27676; }
+.sync[data-state="syncing"] i { background: #E0A04F; }
+
+main { padding-top: 18px; padding-bottom: 48px; }
+h2.heading { font-family: var(--font-display); font-size: 22px; margin: 0; letter-spacing: -0.01em; }
+.sub { margin: 4px 0 14px; color: var(--muted); }
+
+/* Dashboard */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 10px; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px; min-width: 0; }
+.stat b { display: block; font-family: var(--font-display); font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 12px; }
+.breakdown { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.breakdown h3 { margin: 0 0 10px; font-size: 13px; }
+.bar { display: flex; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden; background: var(--surface2); }
+.bar div { min-width: 4px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); display: inline-block; }
+.legend b { color: var(--fg); font-variant-numeric: tabular-nums; }
+
+/* Controls */
+.quick { display: flex; gap: 8px; margin-top: 14px; }
+.field {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 13px;
+  font-size: 16px;
+  min-width: 0;
+}
+textarea.field { min-height: 84px; resize: vertical; }
+.btn {
+  min-height: 46px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  padding: 0 18px;
+  font-weight: 700;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn.outline { background: transparent; color: var(--fg); border-color: var(--border); }
+.btn.ghost { background: transparent; color: var(--primary); border-color: var(--primary); }
+.btn.good { background: var(--green); color: #fff; }
+.btn.danger { background: var(--red); color: #fff; }
+.btn.block { width: 100%; margin-top: 10px; }
+.btn[disabled] { opacity: 0.55; cursor: default; }
+
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface2); border-radius: 10px; padding: 4px; margin-top: 16px; gap: 2px; }
+.tab { border: 0; background: transparent; border-radius: 8px; padding: 11px 4px; font-weight: 700; font-size: 12.5px; color: var(--muted); min-height: 44px; }
+.tab[aria-selected="true"] { background: var(--primary); color: var(--on-primary); }
+
+.searchrow { display: flex; gap: 8px; margin-top: 14px; }
+.filterbtn { border: 1px solid var(--border); background: var(--surface); border-radius: 10px; padding: 0 14px; font-weight: 700; font-size: 13px; white-space: nowrap; }
+.filterbtn.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+.filters { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-top: 8px; }
+.filters h4 { margin: 4px 0 6px; font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; }
+.chip { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 9px 12px; font-size: 12.5px; font-weight: 600; min-height: 38px; }
+.chip[aria-pressed="true"] { background: var(--c, var(--primary)); border-color: var(--c, var(--primary)); color: #fff; }
+.linkbtn { background: none; border: 0; color: var(--blue); font-weight: 700; font-size: 12.5px; padding: 8px 0; }
+
+h3.section { font-family: var(--font-display); font-size: 18px; margin: 22px 0 10px; }
+
+/* Task cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--p, var(--grey));
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+.card-main { cursor: pointer; border-radius: 8px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.card-title { margin: 0; font-size: 16px; font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+.card.done .card-title { color: var(--muted); }
+.prio { flex-shrink: 0; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 3px 8px; color: var(--p); background: color-mix(in srgb, var(--p) 15%, transparent); }
+.desc { margin: 6px 0 0; color: var(--muted); font-size: 13.5px; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.meta .overdue { color: var(--red); }
+.meta .duetoday { color: var(--orange); }
+.meta .intoday { color: var(--blue); font-weight: 800; }
+.latest { margin: 8px 0 0; font-size: 12.5px; font-style: italic; color: var(--muted); overflow-wrap: anywhere; }
+.donebox { margin-top: 10px; font-size: 13.5px; }
+.donebox .when { color: var(--green); font-weight: 700; font-size: 12.5px; }
+.donebox p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; border-top: 1px solid var(--border); margin-top: 12px; padding-top: 10px; }
+.statusbtn { border: 1px solid var(--c); color: var(--c); background: transparent; border-radius: 8px; padding: 8px 11px; font-size: 12.5px; font-weight: 800; min-height: 38px; }
+.act { background: none; border: 0; color: var(--blue); font-weight: 700; font-size: 12.5px; padding: 10px 2px; min-height: 38px; }
+.act.good { color: var(--green); }
+.act.bad { color: var(--red); }
+
+.empty { background: var(--surface); border: 1px dashed var(--border); border-radius: 12px; padding: 26px 18px; text-align: center; }
+.empty b { display: block; font-size: 16px; }
+.empty p { margin: 6px 0 0; color: var(--muted); font-size: 13.5px; }
+
+/* Overlays */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--scrim);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.overlay.center { align-items: center; padding: 16px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); }
+.sheet {
+  width: 100%;
+  max-width: 640px;
+  max-height: 100%;
+  overflow-y: auto;
+  background: var(--bg);
+  border-radius: 18px 18px 0 0;
+  padding: 18px max(16px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.sheet.full { height: 100%; border-radius: 0; }
+.dialog { width: 100%; max-width: 440px; background: var(--surface); border-radius: 16px; padding: 20px; }
+.dialog h3, .sheet h3.title { margin: 0; font-family: var(--font-display); font-size: 21px; }
+.dialog p.small { margin: 4px 0 0; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.btnrow { display: flex; gap: 10px; margin-top: 16px; }
+.btnrow .btn { flex: 1; }
+.lbl { display: block; font-size: 12px; font-weight: 800; margin: 16px 0 7px; }
+.err { color: var(--red); font-size: 13px; font-weight: 600; margin: 10px 0 0; min-height: 1em; }
+.menu-opt { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--border); padding: 14px 4px; font-size: 16px; font-weight: 600; min-height: 50px; }
+.menu-opt i { width: 11px; height: 11px; border-radius: 50%; background: var(--c); }
+.menu-opt.cur { font-weight: 800; }
+.upd { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px; margin-bottom: 7px; }
+.upd small { display: block; color: var(--muted); font-size: 11.5px; margin-bottom: 2px; }
+.upd div { overflow-wrap: anywhere; }
+.addrow { display: flex; gap: 8px; }
+.hint { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+.note { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 80;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  max-width: min(92vw, 420px);
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+
+<header class="top">
+  <div class="wrap">
+    <div>
+      <h1 class="brand">TASKFORCE</h1>
+      <p class="tagline">Plan. Prioritise. Execute. Complete.</p>
+    </div>
+    <div class="top-actions">
+      <button class="pill" id="backupBtn" type="button">Backup</button>
+      <button class="sync" id="syncBtn" type="button" data-state="local"><i></i><span id="syncText">Starting…</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2 class="heading">Your Dashboard</h2>
+  <p class="sub">Stay focused. Get things done.</p>
+
+  <div id="dash"></div>
+
+  <form class="quick" id="quick" autocomplete="off">
+    <input class="field" id="quickInput" type="text" placeholder="Quick add a task…" aria-label="Quick add a task" enterkeyhint="done">
+    <button class="btn" type="submit">Add</button>
+  </form>
+  <button class="btn ghost block" id="newBtn" type="button">+ New task with details</button>
+
+  <div class="tabs" id="tabs" role="tablist"></div>
+
+  <div class="searchrow">
+    <input class="field" id="search" type="search" placeholder="Search tasks…" aria-label="Search tasks" autocomplete="off">
+    <button class="filterbtn" id="filterBtn" type="button">Filters</button>
+  </div>
+  <div class="filters" id="filters" hidden></div>
+
+  <h3 class="section" id="listTitle">All Tasks</h3>
+  <div id="list"></div>
+</main>
+
+<div id="layer"></div>
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Constants ---------- */
+  var STATUSES = ['Not Started', 'In Progress', 'Awaiting Response', 'On Hold', 'Completed'];
+  var PRIORITIES = ['Low', 'Medium', 'High', 'Urgent'];
+  var PRANK = { Low: 0, Medium: 1, High: 2, Urgent: 3 };
+  var STATUS_VAR = { 'Not Started': '--steel', 'In Progress': '--blue', 'Awaiting Response': '--orange', 'On Hold': '--grey', 'Completed': '--green' };
+  var PRI_VAR = { Low: '--grey', Medium: '--blue', High: '--orange', Urgent: '--red' };
+  var TABS = ['All Tasks', 'Today', 'Completed'];
+  var LOCAL_KEY = 'taskforce.v2';
+
+  /* ---------- Small helpers ---------- */
+  function h(tag, props) {
+    var e = document.createElement(tag);
+    if (props) {
+      Object.keys(props).forEach(function (k) {
+        var v = props[k];
+        if (v === null || v === undefined || v === false) return;
+        if (k === 'class') e.className = v;
+        else if (k === 'text') e.textContent = v;
+        else if (k === 'vars') Object.keys(v).forEach(function (n) { e.style.setProperty(n, v[n]); });
+        else if (k.indexOf('on') === 0) e.addEventListener(k.slice(2).toLowerCase(), v);
+        else if (k === 'for' || k.indexOf('-') !== -1 || k === 'role') e.setAttribute(k, v === true ? '' : v);
+        else if (k in e) e[k] = v;
+        else e.setAttribute(k, v === true ? '' : v);
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) append(e, arguments[i]);
+    return e;
+  }
+  function append(e, c) {
+    if (c === null || c === undefined || c === false) return;
+    if (Array.isArray(c)) { c.forEach(function (x) { append(e, x); }); return; }
+    e.appendChild(c.nodeType ? c : document.createTextNode(String(c)));
+  }
+  function $(id) { return document.getElementById(id); }
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function localDate(d) { d = d || new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function addDays(n) { var d = new Date(); return localDate(new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)); }
+  function isValidDate(s) {
+    if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+    var p = s.split('-').map(Number), dt = new Date(p[0], p[1] - 1, p[2]);
+    return dt.getFullYear() === p[0] && dt.getMonth() === p[1] - 1 && dt.getDate() === p[2];
+  }
+  function formatDay(s) {
+    if (!isValidDate(s)) return '';
+    var p = s.split('-').map(Number);
+    return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  function formatStamp(iso) {
+    var d = new Date(iso);
+    if (!iso || isNaN(d.getTime())) return '';
+    return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) + ', ' +
+      d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+  }
+  function makeId() { return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); }
+  function nowIso() { return new Date().toISOString(); }
+  function str(v, f) { return typeof v === 'string' ? v : (f || ''); }
+
+  /* ---------- Data model ---------- */
+  function normalize(raw, fallbackId) {
+    if (!raw || typeof raw !== 'object') return null;
+    var now = nowIso();
+    var status = STATUSES.indexOf(raw.status) >= 0 ? raw.status : 'Not Started';
+    var createdAt = str(raw.createdAt, now);
+    var updatedAt = str(raw.updatedAt, createdAt);
+    return {
+      id: (typeof raw.id === 'string' && /^[A-Za-z0-9_.~:@+-]{1,120}$/.test(raw.id)) ? raw.id : (fallbackId || makeId()),
+      title: str(raw.title).trim() || 'Untitled task',
+      description: str(raw.description),
+      category: str(raw.category).trim() || 'General',
+      priority: PRIORITIES.indexOf(raw.priority) >= 0 ? raw.priority : 'Medium',
+      status: status,
+      dueDate: isValidDate(raw.dueDate) ? raw.dueDate : '',
+      notes: str(raw.notes),
+      outcome: str(raw.outcome),
+      todayDate: (status !== 'Completed' && isValidDate(raw.todayDate)) ? raw.todayDate : null,
+      updates: Array.isArray(raw.updates) ? raw.updates.filter(function (u) { return u && typeof u.text === 'string' && u.text.trim(); })
+        .map(function (u) { return { id: str(u.id) || makeId(), text: u.text, date: str(u.date, updatedAt) }; }) : [],
+      statusHistory: Array.isArray(raw.statusHistory) ? raw.statusHistory.filter(function (x) { return x && STATUSES.indexOf(x.status) >= 0; })
+        .map(function (x) { return { status: x.status, date: str(x.date, createdAt) }; }) : [{ status: status, date: createdAt }],
+      createdAt: createdAt,
+      updatedAt: updatedAt,
+      completedAt: status === 'Completed' ? (str(raw.completedAt) || updatedAt) : null,
+      deletedAt: (typeof raw.deletedAt === 'string' && raw.deletedAt) ? raw.deletedAt : null
+    };
+  }
+  function plain(t) { return JSON.parse(JSON.stringify(t)); }
+
+  function newRecord(v) {
+    var now = nowIso(), status = v.status || 'Not Started';
+    return normalize({
+      id: makeId(), title: v.title, description: v.description, category: v.category, priority: v.priority,
+      status: status, dueDate: v.dueDate, notes: v.notes, outcome: v.outcome, todayDate: v.todayDate,
+      updates: v.updates, statusHistory: [{ status: status, date: now }],
+      createdAt: now, updatedAt: now, completedAt: status === 'Completed' ? now : null, deletedAt: null
+    });
+  }
+
+  function dueState(t) {
+    if (!t.dueDate) return null;
+    if (t.dueDate < today) return 'overdue';
+    if (t.dueDate === today) return 'today';
+    return 'upcoming';
+  }
+  function sortActive(list) {
+    return list.slice().sort(function (a, b) {
+      var p = PRANK[b.priority] - PRANK[a.priority];
+      if (p) return p;
+      if (a.dueDate && b.dueDate && a.dueDate !== b.dueDate) return a.dueDate < b.dueDate ? -1 : 1;
+      if (a.dueDate && !b.dueDate) return -1;
+      if (!a.dueDate && b.dueDate) return 1;
+      return a.createdAt < b.createdAt ? 1 : -1;
+    });
+  }
+  function sortCompleted(list) {
+    return list.slice().sort(function (a, b) { return (a.completedAt || '') < (b.completedAt || '') ? 1 : -1; });
+  }
+
+  /* ---------- State ---------- */
+  var tasks = [];
+  var today = localDate();
+  var tab = 'All Tasks';
+  var search = '';
+  var priorityFilter = null;
+  var statusFilter = null;
+  var showFilters = false;
+
+  /* ---------- Persistence: local cache + account database ---------- */
+  var col = null;           // db collection when available
+  var syncState = 'local';  // local | syncing | synced | error
+  var migrated = false;
+  var chains = {};
+  var loadTimer = null;
+
+  function loadLocal() {
+    try {
+      var raw = localStorage.getItem(LOCAL_KEY);
+      if (!raw) return;
+      var parsed = JSON.parse(raw);
+      var list = Array.isArray(parsed) ? parsed : parsed.tasks;
+      if (Array.isArray(list)) tasks = list.map(function (x) { return normalize(x); }).filter(Boolean);
+    } catch (e) { /* unreadable local copy: start from the account copy or empty */ }
+  }
+  function saveLocal() {
+    try { localStorage.setItem(LOCAL_KEY, JSON.stringify({ version: 2, savedAt: nowIso(), tasks: tasks })); } catch (e) { /* storage blocked */ }
+  }
+
+  function setSync(state) {
+    syncState = state;
+    var b = $('syncBtn');
+    b.setAttribute('data-state', state === 'local' ? 'local' : state);
+    $('syncText').textContent = ({
+      local: col ? 'Waiting for account…' : 'Saved on this phone',
+      syncing: 'Syncing…',
+      synced: 'Saved to your account',
+      error: 'Not synced · tap to retry'
+    })[state];
+  }
+
+  function dbWrite(task) {
+    if (!col) return;
+    var copy = plain(task);
+    setSync('syncing');
+    var prev = chains[copy.id] || Promise.resolve();
+    var run = prev.catch(function () {}).then(function () { return col.doc(copy.id).set(copy); });
+    chains[copy.id] = run;
+    run.then(function () { if (chains[copy.id] === run) setSync('synced'); },
+             function () { setSync('error'); });
+  }
+  function pushAll() {
+    if (!col) { toast('This copy is saved on your phone only.'); return; }
+    tasks.forEach(dbWrite);
+    if (!tasks.length) setSync('synced');
+  }
+
+  function commit(task) {
+    var i = -1;
+    for (var k = 0; k < tasks.length; k++) if (tasks[k].id === task.id) { i = k; break; }
+    if (i >= 0) tasks[i] = task; else tasks.unshift(task);
+    saveLocal();
+    dbWrite(task);
+    render();
+  }
+
+  /* ---------- Daily rollover ---------- */
+  function releaseStale() {
+    var changed = false;
+    tasks = tasks.map(function (t) {
+      if (t.todayDate && t.todayDate !== today) {
+        changed = true;
+        var n = Object.assign({}, t, { todayDate: null, updatedAt: nowIso() });
+        dbWrite(n);
+        return n;
+      }
+      return t;
+    });
+    if (changed) saveLocal();
+    return changed;
+  }
+  function checkDay() {
+    var t = localDate();
+    if (t !== today) { today = t; releaseStale(); render(); }
+  }
+
+  /* ---------- Derived ---------- */
+  function live() { return tasks.filter(function (t) { return !t.deletedAt; }); }
+  function visibleTasks() {
+    var all = live();
+    var active = all.filter(function (t) { return t.status !== 'Completed'; });
+    var base = tab === 'Completed' ? all.filter(function (t) { return t.status === 'Completed'; })
+      : tab === 'Today' ? active.filter(function (t) { return t.todayDate === today; })
+      : active;
+    var q = search.trim().toLowerCase();
+    var out = base.filter(function (t) {
+      if (priorityFilter && t.priority !== priorityFilter) return false;
+      if (statusFilter && tab !== 'Completed' && t.status !== statusFilter) return false;
+      if (!q) return true;
+      return (t.title + ' ' + t.description + ' ' + t.category + ' ' + t.notes + ' ' + t.outcome).toLowerCase().indexOf(q) >= 0;
+    });
+    return tab === 'Completed' ? sortCompleted(out) : sortActive(out);
+  }
+
+  /* ---------- Toast and overlays ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 3200);
+  }
+
+  var overlays = [];
+  function openOverlay(content, opts) {
+    opts = opts || {};
+    var ov = h('div', { class: 'overlay' + (opts.center ? ' center' : '') });
+    var close = function () {
+      var i = overlays.indexOf(entry);
+      if (i >= 0) overlays.splice(i, 1);
+      if (ov.parentNode) ov.parentNode.removeChild(ov);
+    };
+    var entry = { close: close };
+    ov.addEventListener('mousedown', function (e) { if (e.target === ov && !opts.sticky) close(); });
+    ov.appendChild(content);
+    $('layer').appendChild(ov);
+    overlays.push(entry);
+    return close;
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && overlays.length) overlays[overlays.length - 1].close();
+  });
+
+  /* ---------- Rendering ---------- */
+  function render() {
+    renderDash();
+    renderTabs();
+    renderFilters();
+    renderList();
+  }
+
+  function renderDash() {
+    var all = live();
+    var active = all.filter(function (t) { return t.status !== 'Completed'; });
+    var completed = all.length - active.length;
+    var dueToday = active.filter(function (t) { return t.dueDate === today; }).length;
+    var overdue = active.filter(function (t) { return t.dueDate && t.dueDate < today; }).length;
+    var counts = {};
+    STATUSES.forEach(function (s) { counts[s] = 0; });
+    all.forEach(function (t) { counts[t.status]++; });
+    var total = all.length;
+
+    function stat(n, label, colorVar) {
+      return h('div', { class: 'stat' }, h('b', { text: String(n), style: (colorVar && n) ? 'color:var(' + colorVar + ')' : '' }), h('span', { text: label }));
+    }
+    var dash = $('dash');
+    clear(dash);
+    dash.appendChild(h('div', { class: 'stats' },
+      stat(active.length, 'Active'),
+      stat(dueToday, 'Due today', '--orange'),
+      stat(overdue, 'Overdue', '--red'),
+      stat(completed, 'Completed', '--green')));
+    dash.appendChild(h('div', { class: 'breakdown' },
+      h('h3', { text: 'Status breakdown' }),
+      h('div', { class: 'bar', role: 'img', 'aria-label': 'Status breakdown bar' },
+        STATUSES.filter(function (s) { return counts[s] > 0; }).map(function (s) {
+          return h('div', { style: 'flex:' + counts[s] + ';background:var(' + STATUS_VAR[s] + ')' });
+        })),
+      h('div', { class: 'legend' }, STATUSES.map(function (s) {
+        return h('span', { vars: { '--c': 'var(' + STATUS_VAR[s] + ')' } }, h('i'), s + ' ', h('b', { text: String(counts[s]) }));
+      }))));
+    void total;
+  }
+
+  function renderTabs() {
+    var all = live();
+    var active = all.filter(function (t) { return t.status !== 'Completed'; });
+    var counts = {
+      'All Tasks': active.length,
+      'Today': active.filter(function (t) { return t.todayDate === today; }).length,
+      'Completed': all.length - active.length
+    };
+    var box = $('tabs');
+    clear(box);
+    TABS.forEach(function (name) {
+      box.appendChild(h('button', {
+        class: 'tab', type: 'button', role: 'tab', 'aria-selected': name === tab ? 'true' : 'false',
+        text: name + ' (' + counts[name] + ')',
+        onclick: function () { tab = name; if (tab === 'Completed') statusFilter = null; render(); }
+      }));
+    });
+    $('listTitle').textContent = tab;
+    $('quickInput').placeholder = tab === 'Today' ? 'Quick add to Today…' : 'Quick add a task…';
+  }
+
+  function activeFilterCount() { return (priorityFilter ? 1 : 0) + (statusFilter && tab !== 'Completed' ? 1 : 0); }
+
+  function renderFilters() {
+    var n = activeFilterCount();
+    var fb = $('filterBtn');
+    fb.textContent = 'Filters' + (n ? ' (' + n + ')' : '');
+    fb.className = 'filterbtn' + (n ? ' on' : '');
+    var box = $('filters');
+    box.hidden = !showFilters;
+    clear(box);
+    if (!showFilters) return;
+    function chipRow(options, current, setter, varFor) {
+      return h('div', { class: 'chips' }, options.map(function (o) {
+        return h('button', {
+          class: 'chip', type: 'button', 'aria-pressed': current === o ? 'true' : 'false', text: o,
+          vars: { '--c': 'var(' + varFor(o) + ')' },
+          onclick: function () { setter(current === o ? null : o); render(); }
+        });
+      }));
+    }
+    box.appendChild(h('h4', { text: 'Priority' }));
+    box.appendChild(chipRow(PRIORITIES, priorityFilter, function (v) { priorityFilter = v; }, function (o) { return PRI_VAR[o]; }));
+    if (tab !== 'Completed') {
+      box.appendChild(h('h4', { text: 'Status' }));
+      box.appendChild(chipRow(STATUSES.filter(function (s) { return s !== 'Completed'; }), statusFilter, function (v) { statusFilter = v; }, function (o) { return STATUS_VAR[o]; }));
+    }
+    if (n) box.appendChild(h('button', { class: 'linkbtn', type: 'button', text: 'Clear filters', onclick: function () { priorityFilter = null; statusFilter = null; render(); } }));
+  }
+
+  function renderList() {
+    var list = $('list');
+    clear(list);
+    var items = visibleTasks();
+    if (!items.length) {
+      var searching = search.trim() || activeFilterCount();
+      var title = searching ? 'No matching tasks' : tab === 'Today' ? 'Nothing planned for today' : tab === 'Completed' ? 'No completed tasks yet' : 'Nothing here yet';
+      var text = searching ? 'Try a different search or clear the filters.'
+        : tab === 'Today' ? 'Use “+ Today” on a task in All Tasks to focus on it today.'
+        : tab === 'Completed' ? 'Completed tasks and their outcomes will appear here.'
+        : 'Add a task above and start making progress.';
+      list.appendChild(h('div', { class: 'empty' }, h('b', { text: title }), h('p', { text: text })));
+      return;
+    }
+    items.forEach(function (t) { list.appendChild(card(t)); });
+  }
+
+  function card(t) {
+    var done = t.status === 'Completed';
+    var inToday = t.todayDate === today;
+    var due = done ? null : dueState(t);
+    var latest = t.updates.length ? t.updates[t.updates.length - 1] : null;
+
+    var main = h('div', { class: 'card-main', role: 'button', tabindex: 0, 'aria-label': 'Edit ' + t.title,
+      onclick: function () { openForm(t); },
+      onkeydown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openForm(t); } } },
+      h('div', { class: 'card-top' },
+        h('h4', { class: 'card-title', text: t.title }),
+        h('span', { class: 'prio', text: t.priority })),
+      t.description ? h('p', { class: 'desc', text: t.description }) : null,
+      h('div', { class: 'meta' },
+        h('span', { text: t.category }),
+        (t.dueDate && !done) ? h('span', { class: due === 'overdue' ? 'overdue' : due === 'today' ? 'duetoday' : '',
+          text: (due === 'overdue' ? 'Overdue · ' : due === 'today' ? 'Due today · ' : 'Due ') + formatDay(t.dueDate) }) : null,
+        (inToday && !done) ? h('span', { class: 'intoday', text: 'In Today' }) : null),
+      (latest && !done) ? h('p', { class: 'latest', text: 'Latest update: ' + latest.text }) : null,
+      done ? h('div', { class: 'donebox' },
+        h('div', { class: 'when', text: 'Completed ' + formatStamp(t.completedAt) }),
+        t.outcome ? h('p', { text: 'Outcome: ' + t.outcome }) : null) : null);
+
+    var actions = h('div', { class: 'actions' });
+    if (done) {
+      actions.appendChild(h('button', { class: 'act', type: 'button', text: 'Reopen', onclick: function () { reopen(t); } }));
+    } else {
+      actions.appendChild(h('button', { class: 'statusbtn', type: 'button', text: t.status + ' ▾', vars: { '--c': 'var(' + STATUS_VAR[t.status] + ')' },
+        onclick: function () { openStatusMenu(t); } }));
+      actions.appendChild(h('button', { class: 'act', type: 'button', text: inToday ? 'Remove from Today' : '+ Today', onclick: function () { toggleToday(t); } }));
+      actions.appendChild(h('button', { class: 'act good', type: 'button', text: 'Complete', onclick: function () { openComplete(t); } }));
+    }
+    actions.appendChild(h('button', { class: 'act bad', type: 'button', text: 'Delete', onclick: function () { confirmDelete(t); } }));
+
+    return h('article', { class: 'card' + (done ? ' done' : ''), vars: { '--p': 'var(' + PRI_VAR[t.priority] + ')' } }, main, actions);
+  }
+
+  /* ---------- Task actions ---------- */
+  function toggleToday(t) {
+    commit(Object.assign({}, t, { todayDate: t.todayDate === today ? null : today, updatedAt: nowIso() }));
+  }
+  function setStatus(t, status) {
+    if (status === t.status) return;
+    if (status === 'Completed') { openComplete(t); return; }
+    var now = nowIso();
+    commit(Object.assign({}, t, { status: status, completedAt: null, updatedAt: now,
+      statusHistory: t.statusHistory.concat([{ status: status, date: now }]) }));
+  }
+  function reopen(t) {
+    var now = nowIso();
+    commit(Object.assign({}, t, { status: 'In Progress', completedAt: null, updatedAt: now,
+      statusHistory: t.statusHistory.concat([{ status: 'In Progress', date: now }]) }));
+  }
+  function softDelete(t) {
+    var now = nowIso();
+    commit(Object.assign({}, t, { deletedAt: now, todayDate: null, updatedAt: now }));
+  }
+
+  function openStatusMenu(t) {
+    var close;
+    var sheet = h('div', { class: 'sheet' },
+      h('p', { class: 'hint', text: t.title }),
+      STATUSES.map(function (s) {
+        return h('button', { class: 'menu-opt' + (s === t.status ? ' cur' : ''), type: 'button', vars: { '--c': 'var(' + STATUS_VAR[s] + ')' },
+          onclick: function () { close(); setStatus(t, s); } },
+          h('i'), s + (s === 'Completed' ? ' (asks for outcome)' : ''));
+      }));
+    close = openOverlay(sheet);
+  }
+
+  function openComplete(t) {
+    var close;
+    var ta = h('textarea', { class: 'field', id: 'completeOutcome', placeholder: 'Describe the result or outcome…', value: t.outcome || '' });
+    var err = h('p', { class: 'err' });
+    var dlg = h('div', { class: 'dialog', role: 'dialog', 'aria-modal': 'true' },
+      h('h3', { text: 'Complete task' }),
+      h('p', { class: 'small', text: t.title }),
+      h('label', { class: 'lbl', for: 'completeOutcome', text: 'What was achieved? *' }),
+      ta, err,
+      h('div', { class: 'btnrow' },
+        h('button', { class: 'btn outline', type: 'button', text: 'Cancel', onclick: function () { close(); } }),
+        h('button', { class: 'btn good', type: 'button', text: 'Mark complete', onclick: function () {
+          var outcome = ta.value.trim();
+          if (!outcome) { err.textContent = 'Please describe what was achieved.'; ta.focus(); return; }
+          var now = nowIso();
+          close();
+          commit(Object.assign({}, t, { status: 'Completed', outcome: outcome, completedAt: now, todayDate: null, updatedAt: now,
+            statusHistory: t.statusHistory.concat([{ status: 'Completed', date: now }]) }));
+        } })));
+    close = openOverlay(dlg, { center: true });
+    setTimeout(function () { ta.focus(); }, 30);
+  }
+
+  function confirmDelete(t) {
+    var close;
+    var dlg = h('div', { class: 'dialog', role: 'alertdialog', 'aria-modal': 'true' },
+      h('h3', { text: 'Delete task?' }),
+      h('p', { class: 'small', text: t.title }),
+      h('div', { class: 'btnrow' },
+        h('button', { class: 'btn outline', type: 'button', text: 'Cancel', onclick: function () { close(); } }),
+        h('button', { class: 'btn danger', type: 'button', text: 'Delete', onclick: function () { close(); softDelete(t); toast('Task deleted'); } })));
+    close = openOverlay(dlg, { center: true });
+  }
+
+  /* ---------- Create / edit form ---------- */
+  function openForm(existing) {
+    var f = {
+      title: existing ? existing.title : '',
+      description: existing ? existing.description : '',
+      category: existing ? existing.category : 'General',
+      priority: existing ? existing.priority : 'Medium',
+      status: existing ? existing.status : 'Not Started',
+      dueDate: existing ? existing.dueDate : '',
+      notes: existing ? existing.notes : '',
+      outcome: existing ? existing.outcome : '',
+      updates: existing ? existing.updates.slice() : []
+    };
+    var close;
+
+    function chipGroup(options, field, varFor) {
+      var box = h('div', { class: 'chips' });
+      function paint() {
+        clear(box);
+        options.forEach(function (o) {
+          box.appendChild(h('button', { class: 'chip', type: 'button', text: o, 'aria-pressed': f[field] === o ? 'true' : 'false',
+            vars: { '--c': 'var(' + varFor(o) + ')' }, onclick: function () { f[field] = o; paint(); if (field === 'status') outcomeLabel.textContent = labelText(); } }));
+        });
+      }
+      paint();
+      return box;
+    }
+    function labelText() { return 'Completion outcome' + (f.status === 'Completed' ? ' *' : ''); }
+
+    var titleIn = h('input', { class: 'field', id: 'f_title', type: 'text', placeholder: 'What needs to be done?', value: f.title, oninput: function () { f.title = titleIn.value; } });
+    var descIn = h('textarea', { class: 'field', id: 'f_desc', placeholder: 'Add details…', value: f.description, oninput: function () { f.description = descIn.value; } });
+    var catIn = h('input', { class: 'field', id: 'f_cat', type: 'text', placeholder: 'e.g. Work, Personal, Family', value: f.category, oninput: function () { f.category = catIn.value; } });
+    var dueIn = h('input', { class: 'field', id: 'f_due', type: 'date', value: f.dueDate, oninput: function () { f.dueDate = dueIn.value; } });
+    var notesIn = h('textarea', { class: 'field', id: 'f_notes', placeholder: 'General notes…', value: f.notes, oninput: function () { f.notes = notesIn.value; } });
+    var outcomeIn = h('textarea', { class: 'field', id: 'f_outcome', placeholder: 'What was achieved?', value: f.outcome, oninput: function () { f.outcome = outcomeIn.value; } });
+    var outcomeLabel = h('label', { class: 'lbl', for: 'f_outcome', text: labelText() });
+    var updIn = h('input', { class: 'field', id: 'f_upd', type: 'text', placeholder: 'Add a progress update…', enterkeyhint: 'done',
+      onkeydown: function (e) { if (e.key === 'Enter') { e.preventDefault(); addUpdate(); } } });
+    var updList = h('div');
+    var err = h('p', { class: 'err', role: 'alert' });
+
+    function paintUpdates() {
+      clear(updList);
+      if (!f.updates.length) { updList.appendChild(h('p', { class: 'hint', text: 'No updates yet.' })); return; }
+      f.updates.slice().reverse().forEach(function (u) {
+        updList.appendChild(h('div', { class: 'upd' }, h('small', { text: formatStamp(u.date) }), h('div', { text: u.text })));
+      });
+    }
+    function addUpdate() {
+      var text = updIn.value.trim();
+      if (!text) return;
+      f.updates.push({ id: makeId(), text: text, date: nowIso() });
+      updIn.value = '';
+      paintUpdates();
+    }
+    paintUpdates();
+
+    function quickDate(label, value) {
+      return h('button', { class: 'chip', type: 'button', text: label, onclick: function () { f.dueDate = value; dueIn.value = value; } });
+    }
+
+    function submit() {
+      var title = f.title.trim();
+      if (!title) { err.textContent = 'Please enter a task title.'; titleIn.focus(); return; }
+      if (f.status === 'Completed' && !f.outcome.trim()) { err.textContent = 'Please describe what was achieved before completing this task.'; outcomeIn.focus(); return; }
+      var pending = updIn.value.trim();
+      var updates = f.updates.slice();
+      if (pending) updates.push({ id: makeId(), text: pending, date: nowIso() });
+      var now = nowIso();
+      var vals = { title: title, description: f.description, category: f.category.trim() || 'General', priority: f.priority,
+        status: f.status, dueDate: isValidDate(f.dueDate) ? f.dueDate : '', notes: f.notes, outcome: f.outcome, updates: updates };
+      var done = vals.status === 'Completed';
+      if (existing) {
+        commit(Object.assign({}, existing, vals, {
+          todayDate: done ? null : existing.todayDate,
+          completedAt: done ? (existing.completedAt || now) : null,
+          statusHistory: vals.status !== existing.status ? existing.statusHistory.concat([{ status: vals.status, date: now }]) : existing.statusHistory,
+          updatedAt: now
+        }));
+      } else {
+        vals.todayDate = (tab === 'Today' && !done) ? today : null;
+        commit(newRecord(vals));
+      }
+      close();
+    }
+
+    var sheet = h('div', { class: 'sheet full', role: 'dialog', 'aria-modal': 'true' },
+      h('h3', { class: 'title', text: existing ? 'Edit Task' : 'Create Task' }),
+      h('label', { class: 'lbl', for: 'f_title', text: 'Task title *' }), titleIn,
+      h('label', { class: 'lbl', for: 'f_desc', text: 'Description' }), descIn,
+      h('label', { class: 'lbl', for: 'f_cat', text: 'Category' }), catIn,
+      h('span', { class: 'lbl', text: 'Priority' }), chipGroup(PRIORITIES, 'priority', function (o) { return PRI_VAR[o]; }),
+      h('span', { class: 'lbl', text: 'Status' }), chipGroup(STATUSES, 'status', function (o) { return STATUS_VAR[o]; }),
+      h('label', { class: 'lbl', for: 'f_due', text: 'Due date' }), dueIn,
+      h('div', { class: 'chips', style: 'margin-top:8px' }, quickDate('Today', addDays(0)), quickDate('Tomorrow', addDays(1)), quickDate('In a week', addDays(7)), quickDate('Clear', '')),
+      h('label', { class: 'lbl', for: 'f_notes', text: 'Notes' }), notesIn,
+      h('span', { class: 'lbl', text: 'Progress updates' }), updList,
+      h('div', { class: 'addrow' }, updIn, h('button', { class: 'btn', type: 'button', text: 'Add', onclick: addUpdate })),
+      outcomeLabel, outcomeIn,
+      err,
+      h('button', { class: 'btn block', type: 'button', text: 'Save Task', onclick: submit }),
+      h('button', { class: 'btn outline block', type: 'button', text: 'Cancel', onclick: function () { close(); } }));
+    close = openOverlay(sheet, { sticky: true });
+    if (!existing) setTimeout(function () { titleIn.focus(); }, 30);
+  }
+
+  /* ---------- Backup / restore ---------- */
+  function backupPayload() {
+    return JSON.stringify({ app: 'TASKFORCE', version: 2, exportedAt: nowIso(), tasks: tasks }, null, 2);
+  }
+  function importText(text) {
+    var parsed;
+    try { parsed = JSON.parse(text); } catch (e) { return { error: 'That is not a valid TASKFORCE backup.' }; }
+    var list = Array.isArray(parsed) ? parsed : (parsed && parsed.tasks);
+    if (!Array.isArray(list)) return { error: 'No tasks were found in that backup.' };
+    var incoming = list.map(function (x) { return normalize(x); }).filter(Boolean);
+    var byId = {};
+    tasks.forEach(function (t) { byId[t.id] = t; });
+    var added = 0, updated = 0;
+    incoming.forEach(function (t) {
+      var cur = byId[t.id];
+      if (!cur) { byId[t.id] = t; added++; dbWrite(t); }
+      else if (t.updatedAt > cur.updatedAt) { byId[t.id] = t; updated++; dbWrite(t); }
+    });
+    tasks = Object.keys(byId).map(function (k) { return byId[k]; });
+    saveLocal();
+    releaseStale();
+    render();
+    return { added: added, updated: updated };
+  }
+
+  function openBackup() {
+    var close;
+    var msg = h('p', { class: 'note', role: 'status' });
+    var paste = h('textarea', { class: 'field', id: 'b_paste', placeholder: 'Paste a copied backup here…' });
+    var fileIn = h('input', { type: 'file', id: 'b_file', accept: '.json,application/json,text/plain', hidden: true });
+
+    function report(r) {
+      if (r.error) { msg.textContent = r.error; return; }
+      msg.textContent = 'Imported: ' + r.added + ' new, ' + r.updated + ' updated.';
+    }
+    fileIn.addEventListener('change', function () {
+      var file = fileIn.files && fileIn.files[0];
+      if (!file) return;
+      var rd = new FileReader();
+      rd.onload = function () { report(importText(String(rd.result))); };
+      rd.onerror = function () { msg.textContent = 'That file could not be read.'; };
+      rd.readAsText(file);
+    });
+
+    function saveFile() {
+      if (!window.claude || !window.claude.use) {
+        try {
+          var blob = new Blob([backupPayload()], { type: 'application/json' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'taskforce-backup-' + localDate() + '.json';
+          document.body.appendChild(a); a.click(); a.remove();
+          msg.textContent = 'Backup downloaded. If nothing happened, use “Copy backup text”.';
+        } catch (e) { msg.textContent = 'Saving a file is not available here. Use “Copy backup text”.'; }
+        return;
+      }
+      window.claude.use('downloads').then(function (d) {
+        if (!d) { msg.textContent = 'Saving a file is not available here. Use “Copy backup text”.'; return; }
+        return d.save({ filename: 'taskforce-backup-' + localDate() + '.json', data: backupPayload() }).then(
+          function () { msg.textContent = 'Backup saved.'; },
+          function (e) {
+            msg.textContent = (e && e.code === 'declined') ? 'Save cancelled.' : 'The file could not be saved here. Use “Copy backup text” instead.';
+          });
+      });
+    }
+    function copyText() {
+      var text = backupPayload();
+      var fallback = function () {
+        paste.value = text; paste.focus(); paste.select();
+        msg.textContent = 'Select all and copy the text in the box below.';
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { msg.textContent = 'Backup copied. Paste it somewhere safe, such as a note to yourself.'; }, fallback);
+      } else fallback();
+    }
+
+    var sheet = h('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true' },
+      h('h3', { class: 'title', text: 'Backup' }),
+      h('p', { class: 'hint', style: 'margin-top:6px', text: 'Keep a copy of your tasks, or restore from one. Restoring merges with what is already here and never deletes tasks.' }),
+      h('button', { class: 'btn block', type: 'button', text: 'Save backup file', onclick: saveFile }),
+      h('button', { class: 'btn outline block', type: 'button', text: 'Copy backup text', onclick: copyText }),
+      h('button', { class: 'btn outline block', type: 'button', text: 'Restore from file', onclick: function () { fileIn.click(); } }),
+      fileIn,
+      h('label', { class: 'lbl', for: 'b_paste', text: 'Or restore from pasted text' }),
+      paste,
+      h('button', { class: 'btn outline block', type: 'button', text: 'Restore pasted text', onclick: function () {
+        if (!paste.value.trim()) { msg.textContent = 'Paste a backup first.'; return; }
+        report(importText(paste.value));
+      } }),
+      msg,
+      h('button', { class: 'btn block', type: 'button', text: 'Done', onclick: function () { close(); } }));
+    close = openOverlay(sheet);
+  }
+
+  /* ---------- Wiring ---------- */
+  $('quick').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var input = $('quickInput');
+    var title = input.value.trim();
+    if (!title) return;
+    commit(newRecord({ title: title, todayDate: tab === 'Today' ? today : null }));
+    input.value = '';
+    if (tab === 'Completed') { tab = 'All Tasks'; render(); }
+  });
+  $('newBtn').addEventListener('click', function () { openForm(null); });
+  $('backupBtn').addEventListener('click', openBackup);
+  $('syncBtn').addEventListener('click', function () {
+    if (syncState === 'error' || (col && syncState !== 'synced')) pushAll();
+    else if (!col) toast('Your tasks are saved on this phone only. Use Backup to keep a copy.');
+    else toast('Everything is saved to your account.');
+  });
+  $('search').addEventListener('input', function (e) { search = e.target.value; renderList(); });
+  $('filterBtn').addEventListener('click', function () { showFilters = !showFilters; renderFilters(); });
+
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) checkDay(); });
+  window.addEventListener('focus', checkDay);
+  setInterval(checkDay, 30000);
+
+  /* ---------- Start ---------- */
+  loadLocal();
+  releaseStale();
+  render();
+  setSync('local');
+
+  function connect() {
+    if (!window.claude || typeof window.claude.use !== 'function') return;
+    Promise.all([window.claude.use('db'), window.claude.use('user')]).then(function (r) {
+      var db = r[0], user = r[1];
+      if (!db || !user) return;
+      return user.id().then(function (uid) {
+        if (!uid) return;
+        col = db.collection('data/users/' + uid);
+        setSync('local');
+        loadTimer = setTimeout(function () {
+          $('syncText').textContent = 'Phone copy · account not reached';
+        }, 10000);
+        col.onSnapshot(function (snap) {
+          var docs = snap.docs.map(function (d) { return normalize(d.data(), d.id); }).filter(Boolean);
+          if (snap.metadata.fromCache && docs.length === 0) return;
+          clearTimeout(loadTimer);
+          if (!snap.metadata.fromCache && docs.length === 0) {
+            if (!migrated) { migrated = true; if (tasks.length) pushAll(); else setSync('synced'); }
+            return;
+          }
+          migrated = true;
+          tasks = docs;
+          saveLocal();
+          releaseStale();
+          render();
+          if (!snap.metadata.fromCache && !snap.metadata.hasPendingWrites) setSync('synced');
+        }, function () {
+          clearTimeout(loadTimer);
+          col = null;
+          setSync('local');
+          toast('Could not reach your account. Tasks are saved on this phone.');
+        });
+      });
+    }).catch(function () { /* stay on the local copy */ });
+  }
+  connect();
+})();
+</script>
+
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+</body>
+</html>
